@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crescent Bread - Fresh Daily</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=1">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon.png?v=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=1">
+    <link rel="shortcut icon" href="favicon.png?v=1">
+    <link rel="icon" href="favicon.png?v=1" type="image/png">
+    <link rel="icon" href="favicon.png?v=1" type="image/x-icon">
+    <link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;Crescent Bread&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;favicon.png&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/png&quot;}]}">
+    <meta name="msapplication-TileColor" content="#dc3545">
+    <meta name="msapplication-TileImage" content="favicon.png?v=1">
+    <meta name="theme-color" content="#dc3545">
+
+    
+ <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome 6.4 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Font Awesome Light (fal) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/light.min.css">
+
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="22Crescent%20Logo%20copy-1.png" as="image">
+    <link rel="preload" href="heroimg.png" as="image">
+    <link rel="preload" href="breadc1.png" as="image">
+    <link rel="preload" href="hero 3.png" as="image">
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//unpkg.com">
+    <link rel="dns-prefetch" href="//images.unsplash.com">
+    <link rel="dns-prefetch" href="//tile.openstreetmap.org">
+    
+    <!-- Preconnect to critical external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+</head>
+
+<body>
+    <!-- Loading Indicator with optimized animation -->
+    <div id="loadingIndicator" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 9999; display: flex; align-items: center; justify-content: center; will-change: opacity;">
+        <div style="text-align: center;">
+            <div style="width: 50px; height: 50px; border: 3px solid #f3f3f3; border-top: 3px solid #dc3545; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px; will-change: transform;"></div>
+            <p style="color: #dc3545; font-weight: 600; font-family: 'Poppins', sans-serif;">Loading Crescent Bread...</p>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    
+    <!-- Header Section -->
+
+    <section class="Navbar-Menu" id="Navbar-Menu-Id">
+        <div class="menu">
+            <div class="leftside">
+                <img src="logo.png" alt="logo.png">
+            </div>
+            <div class="rightside" id="rightside">
+                <nav class="Icons">
+                     <a href="#home" class="navicon">Home</a>
+                     <a href="#products" class="navicon">Products</a>
+                     <a href="#about" class="navicon">About Us</a>
+                     <a href="#operations" class="navicon">HoReCa</a>
+                     <a href="#careers" class="navicon">Careers</a>
+                     <a href="#contact" class="navicon">Contact Us</a>
+                    <i class="fas fa-times-circle" id="cross" onclick="Hidemenu()"></i>
+
+                    <div class="social">
+                        <li id="Border"></li>
+                        <a href="http://facebook.com/crescentbread.pk" target="blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="http://instagram.com/crescentbread.pk" target="blank"><i class="fab fa-instagram"></i></a>
+                        <a href="tel:03416664444" id="Sweet-Bakery"><i class="fas fa-phone-alt"></i>Contact Us</a>
+                    </div>
+                </nav>
+            </div>
+            <div class="menubar" >
+                <div class="line" onclick="Togglebar()"></div>
+                <div class="line" onclick="Togglebar()"></div>
+                <div class="line" onclick="Togglebar()"></div>
+            </div>
+        </div>
+       
+    </section>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-slider-container">
+            <!-- Left Arrow -->
+            <button class="hero-arrow hero-arrow-left" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <!-- Right Arrow -->
+            <button class="hero-arrow hero-arrow-right" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        
+        <div class="hero-slider">
+                <!-- Slide 1 -->
+                <div class="hero-slide active hero-slide-1">
+                    <img src="heroimg.png" alt="Crescent Bread Hero" class="hero-slide-img">
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="hero-slide hero-slide-2">
+                    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Fresh Bread" class="hero-slide-img">
+                </div>
+                
+            </div>
+            
+            <!-- Dots Navigation -->
+        <div class="hero-dots">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Products Section -->
+    <section id="products" class="py-5 bg-light">
+        <div class="container">
+            <!-- Products Header -->
+            <div class="row">
+                <div class="col-12 text-center mb-4">
+                    <h2 class="section-title">OUR PRODUCTS</h2>
+                    <p class="section-description">FRESH FROM OUR BAKERY</p>
+                </div>
+            </div>
+
+            <!-- Product Categories -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="product-categories">
+                        <button class="category-btn active" data-category="all">All Products</button>
+                        <button class="category-btn" data-category="bread">Bread</button>
+                        <button class="category-btn" data-category="buns">Burger Buns</button>
+                        <button class="category-btn" data-category="rusk">Rusk</button>
+                        <button class="category-btn" data-category="paratha">Frozen Paratha</button>
+                        <button class="category-btn" data-category="cakes">Cakes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Products Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h3 class="new-products-title">New Products</h3>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row" id="products-grid">
+                <!-- Bread Products -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="bread">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="breadc1.png" alt="Plain Bread" class="img-fluid" onclick="openProductModal('Plain Bread')" style="cursor: pointer;" loading="lazy" decoding="async" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Plain Bread</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="bread">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="breadc2.png" alt="Milk Bread" class="img-fluid" onclick="openProductModal('Milk Bread')" style="cursor: pointer;" loading="lazy" decoding="async" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Milk Bread</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="bread">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="breadc3.png" alt="Whole Wheat Bread" class="img-fluid" onclick="openProductModal('Whole Wheat Bread')" style="cursor: pointer;" loading="lazy" decoding="async" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Whole Wheat Bread</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buns Products -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="buns">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="burgerbun1.png" alt="Burger Bun" class="img-fluid" onclick="openProductModal('Burger Bun')" style="cursor: pointer;" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Burger Bun</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="buns">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="burderbun2.png" alt="Hot Dog Bun" class="img-fluid" onclick="openProductModal('Hot Dog Bun')" style="cursor: pointer;" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Hot Dog Bun</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rusk Products -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="rusk">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="rusk.png" alt="Plain Rusk" class="img-fluid" onclick="openProductModal('Plain Rusk')" style="cursor: pointer;" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Plain Rusk</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paratha Products -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="paratha">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="paratha1.png" alt="Plain Paratha" class="img-fluid" onclick="openProductModal('Plain Paratha')" style="cursor: pointer;" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Plain Paratha</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="paratha">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="paratha2.png" alt="Aloo Paratha" class="img-fluid" onclick="openProductModal('Aloo Paratha')" style="cursor: pointer;" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Aloo Paratha</h4>
+                </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="paratha">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="png3.png" alt="Chicken Paratha" class="img-fluid" onclick="openProductModal('Chicken Paratha')" style="cursor: pointer;">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Chicken Paratha</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="paratha">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="png4.png" alt="Beef Paratha" class="img-fluid" onclick="openProductModal('Beef Paratha')" style="cursor: pointer;">
+                            </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Beef Paratha</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cakes Products -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="cakes">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="cake2.jpeg" alt="Butter Cake" class="img-fluid" onclick="openCakeModalSimple('Butter Cake')" style="cursor: pointer;" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Butter Cake</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="cakes">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="cake1.jpeg" alt="Chocolate Cake" class="img-fluid" onclick="openCakeModalSimple('Chocolate Cake')" style="cursor: pointer;" loading="lazy" decoding="async">
+                            </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Chocolate Cake</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="cakes">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="cake3.jpeg" alt="Vanilla Cake" class="img-fluid" onclick="openCakeModalSimple('Vanilla Cake')" style="cursor: pointer;" loading="lazy" decoding="async">
+                        </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Vanilla Cake</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" data-category="cakes">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="cake4.jpeg" alt="Strawberry Cake" class="img-fluid" onclick="openCakeModalSimple('Strawberry Cake')" style="cursor: pointer;" loading="lazy" decoding="async">
+                            </div>
+                        <div class="product-info">
+                            <h4 class="product-name">Strawberry Cake</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section d-none" id="about">
+        <!-- Hero Banner -->
+        <div class="about-hero">
+            <div class="container">
+                <div class="row align-items-center min-vh-100">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <div class="about-content">
+                            <h1 class="about-title text-white mb-4">About Crescent Bread</h1>
+                            <p class="about-subtitle text-white">Leading Pakistan's bread industry since 1998</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Section -->
+        <div class="about-main py-5">
+            <div class="container">
+                
+                <!-- WHO WE ARE Section -->
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <div class="about-text-content">
+                            <h2 class="section-heading">WHO WE ARE</h2>
+                            <p class="about-description">
+                                From its humble beginning in 1998, Crescent Bread has continued to grow to become the biggest bread manufacturer and distributor of Pakistan. We are a family-owned business committed to delivering nutrition and taste in every product we create. Our journey began in Faisalabad in september 1998, and today we stand as a leading manufacturer of healthy wheat-based goods across Pakistan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="about-image">
+                            <img src="bakery-hero-image.png" alt="Crescent Bread Production" class="img-fluid rounded">
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Our History Section -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="history-simple-section">
+                            <h2 class="history-simple-title">Our History</h2>
+                            <div class="history-simple-content">
+                                <p>Crescent Bread is a family-owned company which understands the importance of nutrition and taste and is committed to providing the highest quality bread products to Pakistan. The first Crescent Bread plant was set up and commissioned in Karachi in October 1981 with the purpose of creating awareness and demand for a variety of bread products.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Global Certification Section -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="about-card certification-section">
+                            <div class="certification-header-icon">
+                                <img src="ban-Photoroom.png" alt="Certification Icon" class="certification-icon-img">
+                            </div>
+                            <h3 class="about-card-title">Global Certification</h3>
+                            <div class="about-card-divider"></div>
+                            <p class="certification-intro">
+                                Our food products are made in a clean and hygienic environment meeting highest level quality standards.
+                            </p>
+                            
+                            <div class="row certification-cards">
+                                <div class="col-lg-6 col-md-6 mb-4">
+                                    <div class="certification-logo-container">
+                                        <img src="foodauthorityy.jpg" alt="ISO Certification Logo" class="certification-logo-img clickable-cert" data-cert-url="foodauthority.jpg" onclick="window.open('foodauthority.jpg', '_blank')">
+                                        <div class="certification-details">
+                                            <p class="cert-number">Certificate Number: QMS-20.10-06/08653-0222</p>
+                                            <p class="cert-standard">ISO 9001: 2015</p>
+                                            <p class="cert-description">Quality Management System</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 mb-4">
+                                    <div class="certification-logo-container">
+                                        <img src="halal.jpg" alt="Halal Certification Logo" class="certification-logo-img clickable-cert" data-cert-url="halacertificate.jpg" onclick="window.open('halacertificate.jpg', '_blank')">
+                                        <div class="certification-details">
+                                            <p class="cert-number">Certificate Number: HC/CFI-104-P/PAK</p>
+                                            <p class="cert-standard">Pakistan Halal Standard PS 3733:2019</p>
+                                            <p class="cert-description">Halal Food Standard & OIC/SMIIC-1:2019</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate Images Section -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="certificate-images-section">
+                            <h3 class="certificate-section-title">Our Certificates</h3>
+                            <div class="certificate-images-container">
+                                <img src="foodauthority.jpg" alt="Crescent Bread Certificate" class="certificate-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section d-none" id="contact">
+        <div class="container my-5">
+    <h1 class="text-center mb-4">Contact Us</h1>
+    <div class="row">
+        <div class="col-md-6">
+                    <form id="contactForm" action="https://formspree.io/f/movkvnaw" method="POST">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger">Submit</button>
+            </form>
+                    <div id="contactSuccessMessage" class="alert alert-success mt-3" style="display: none;">
+                        Thank you for your message! We'll get back to you soon.
+                    </div>
+                    <div id="contactErrorMessage" class="alert alert-danger mt-3" style="display: none;">
+                        Something went wrong. Please try again.
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="map-container" id="map" aria-label="Crescent Bread location map"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+ 
+ 
+
+    <!-- Careers Section -->
+    <section class="careers-section d-none" id="careers">
+        <!-- Hero Banner -->
+        <div class="careers-hero">
+            <div class="container">
+                <div class="row align-items-center min-vh-100">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <div class="careers-content">
+                            <h1 class="careers-title text-white mb-4">Careers at Crescent Bread</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Section -->
+        <div class="careers-main py-5">
+            <div class="container">
+
+                <!-- CTA Section -->
+                <div class="row mt-5">
+                    <div class="col-12 text-center">
+                        <h5 class="careers-cta-subtitle mb-3">Become a Part of Crescent Bread Family</h5>
+                        <h1 class="careers-cta-title mb-4">Join Our Growing Team</h1>
+                        <p class="careers-cta-description mb-4">
+                            We're always looking for passionate individuals to join our team. 
+                            Send us your resume and we'll keep you in mind for future opportunities.
+                        </p>
+                        
+                        <!-- Contact Cards -->
+                        <div class="row justify-content-center">
+                            <div class="col-lg-5 col-md-6 mb-4">
+                                <div class="careers-card">
+                                    <div class="careers-card-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <h5 class="careers-card-title">Send Your Resume</h5>
+                                    <p class="careers-card-text">Email us your resume and cover letter</p>
+                                    <a href="mailto:crescentbreadofficial@gmail.com" class="careers-btn">crescentbreadofficial@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-5 col-md-6 mb-4">
+                                <div class="careers-card">
+                                    <div class="careers-card-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <h5 class="careers-card-title">Call Us</h5>
+                                    <p class="careers-card-text">Speak directly with our HR team</p>
+                                    <a href="tel:+923416664444" class="careers-btn">03416664444</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HoReCa Section -->
+    <section class="horeca-section d-none" id="operations">
+        <div class="horeca-bg">
+            <div class="container">
+                <div class="row align-items-center min-vh-100">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <div class="horeca-content mt-5">
+                            <h1 class="horeca-title mb-4">Dominance in HoReCa</h1>
+                            <p class="horeca-text mb-4">
+                                We are not just the leading bread manufacturer in Pakistan's consumer market but also in HoReCa (B2B) market as well. Crescent Bread dominates this market because we forecasted the growth of fast food restaurants in major metropolitan cities of Pakistan and aligned our operations to meet this booming sector's demand.
+                            </p>
+                            <p class="horeca-text mb-5">
+                                Crescent Bread is a partner of the who's who of Pakistan's food industry, as our quality and customization makes us the obvious choice.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row align-items-start">
+                <!-- Logo Section (centered, larger) -->
+                <div class="col-lg-3 col-md-6 mb-4  mt-2">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="22Crescent Logo" class="footer-logo-img" style="height:200px; object-fit:contain;">
+                    </div>
+                </div>
+                
+                <!-- Contact Information (with icons + clickable links) -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-heading">Contact</h5>
+                    <div class="contact-info">
+                        <div class="contact-item mb-2">
+                            <i class="fa-solid fa-map-marker-alt me-2"></i>
+                            <span  style="color:#666 !important;">Crescent Bread Sanat Singh Road, Lahore - Sheikhupura - Faisalabad Rd, Ahmedabad, Faisalabad, 38000</span>
+                        </div>
+
+                        <div class="contact-item mb-2  align-items-center">
+  <i class="fa-solid fa-phone me-2"></i>
+  <a href="tel:+923416664444" class="text-decoration-none mb-2">03416664444</a>
+</div>
+
+                        <div class="contact-item mb-2">
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:info@crescentbread.net">crescentbreadofficial@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Links Section -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms &amp; Conditions</a></li>
+                        <li><a href="#cookies">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Subscribe Section -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-heading">Subscribe</h5>
+                    <p class="subscribe-text">Subscribe to our newsletter.</p>
+                    <form class="subscribe-form" id="newsletterForm" action="https://formspree.io/f/xblzlknb" method="POST">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="email@example.com" id="emailInput" name="email" required>
+                            <button class="btn btn-subscribe" type="submit">Subscribe</button>
+                        </div>
+                        <small class="subscribe-disclaimer">* Don't worry, we don't spam.</small>
+                    </form>
+                    <div id="successMessage" class="success-message" style="display: none;">
+                        Your submission was successful.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Red Bar -->
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="copyright">© Copyright 2025 Crescent Foods Corp. Ltd. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="social-icons text-md-end">
+                          <a href="http://facebook.com/crescentbread.pk" target="_blank" class="social-icon facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                     <a href="http://instagram.com/crescentbread.pk" target="_blank" class="social-icon instagram"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/03416664444" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Leaflet JS for map -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Cake Product Detail Modal -->
+    <div id="cakeModal" class="cake-modal">
+        <div class="cake-modal-content">
+            <span class="cake-modal-close">&times;</span>
+            <div class="cake-modal-body">
+                <div class="cake-modal-left">
+                    <div class="cake-product-image-container">
+                        <img id="cakeModalImage" src="cake2.jpeg" alt="Cake Product" class="cake-modal-image">
+                        <div class="cake-zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="cake-modal-right">
+                    <h2 id="cakeModalTitle" class="cake-modal-title">Butter Cake</h2>
+                    <p id="cakeModalDescription" class="cake-modal-description">Rich and creamy butter cake with a soft, moist texture. Perfect for any occasion with its classic buttery flavor that melts in your mouth.</p>
+                    
+                    <div class="cake-size-section">
+                        <h4>Size:</h4>
+                        <div class="cake-size-options">
+                            <button class="cake-size-btn active" data-size="1x6">1x6 Box</button>
+                        </div>
+                    </div>
+                    
+                    <div class="cake-details">
+                        <div class="cake-detail-item">
+                            <span class="cake-detail-label">Net Weight:</span>
+                            <span id="cakeModalWeight" class="cake-detail-value">150 gram</span>
+                        </div>
+                        <div class="cake-detail-item">
+                            <span class="cake-detail-label">Pieces:</span>
+                            <span id="cakeModalPieces" class="cake-detail-value">6</span>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS  -->
+    <script src="script.js"></script>
+</body>
+</html>
+
